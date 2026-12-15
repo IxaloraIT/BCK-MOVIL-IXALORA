@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: BCK-OBRIQ-MOV
+  datasource:
+    url: ${OBRIQ_MOV_DB_URL}
+    username: ${OBRIQ_MOV_DB_USER}
+    password: ${OBRIQ_MOV_DB_PASSWORD}
+    hikari:
+      read-only: true
+      maximum-pool-size: ${OBRIQ_MOV_DB_POOL_MAX:5}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  sql:
+    init:
+      mode: never
+server:
+  port: ${OBRIQ_MOV_PORT:8081}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+obriq:
+  movil:
+    jwt:
+      emisor: ${OBRIQ_MOV_JWT_ISSUER:bck-obriq-mov}
+      clave-privada: ${OBRIQ_MOV_JWT_PRIVATE_KEY:file:./secrets/jwt-private.pem}

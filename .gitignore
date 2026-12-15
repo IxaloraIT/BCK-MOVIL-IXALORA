@@ -1,0 +1,11 @@
+/target/
+/.verify/
+/.idea/
+*.iml
+*.env
+.env
+.env.*
+
+/secrets/
+*.pem
+*.key
